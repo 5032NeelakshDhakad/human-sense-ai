@@ -1,0 +1,26 @@
+{
+  "model_name": "HumanSense-RandomForest+TemporalLSTM",
+  "model_version": "v1.20261217.1830",
+  "model_type": "ensemble",
+  "trained_components": [
+    "RandomForest",
+    "TemporalLSTM"
+  ],
+  "dataset_name": "Synthetic Biomechanical Kinematics Dataset (8 Activities)",
+  "dataset_source": "synthetic_biomechanical_baseline",
+  "train_samples": 1152,
+  "test_samples": 288,
+  "seq_len": 15,
+  "classes": [
+    "Walking",
+    "Running",
+    "Jumping",
+    "Sitting",
+    "Standing",
+    "Waving",
+    "Clapping",
+    "Bending"
+  ],
+  "trained_at": "2026-12-17T18:30:04.560446+00:00",
+  "test_split_path": "C:\\Users\\Neelaksh Dhakad\\Downloads\\YOLO PROJECT\\ml\\datasets\\baseline_test_split.npz"
+}
