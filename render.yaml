@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: human-sense-ai-backend
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: CORS_ORIGINS
+        value: https://your-frontend.vercel.app
+      - key: CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+      - key: ALLOW_MODEL_DOWNLOAD
+        value: "true"
+    disk:
+      name: human-sense-storage
+      mountPath: /app/storage
+      sizeGB: 2
