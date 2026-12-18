@@ -30,6 +30,7 @@ frontend/.env.*.local
 storage/*.db
 storage/*.sqlite
 storage/*.sqlite3
+storage/.mplconfig/
 storage/uploads/*
 !storage/uploads/.gitkeep
 storage/processed/*
