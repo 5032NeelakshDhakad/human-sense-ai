@@ -27,6 +27,7 @@ RUN pip install --upgrade pip && \
 COPY backend ./backend
 COPY ml ./ml
 COPY storage/mediapipe_models ./storage/mediapipe_models
+COPY storage/mediapipe_models ./ml/mediapipe_models
 COPY .env.example ./.env.example
 
 RUN mkdir -p storage/uploads storage/processed storage/reports storage/mediapipe_models

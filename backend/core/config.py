@@ -43,6 +43,12 @@ class Settings(BaseSettings):
         return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
 
     def ensure_directories(self) -> None:
+        import os
+
+        mpl_dir = self.STORAGE_DIR / ".mplconfig"
+        mpl_dir.mkdir(parents=True, exist_ok=True)
+        os.environ.setdefault("MPLCONFIGDIR", str(mpl_dir))
+
         for directory in [
             self.STORAGE_DIR,
             self.UPLOAD_DIR,

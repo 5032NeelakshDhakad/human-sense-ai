@@ -126,6 +126,11 @@ class PoseEstimatorService:
         if target_path.exists() and target_path.stat().st_size > 100_000:
             return target_path
 
+        # Fallback to bundled model copy inside ml/mediapipe_models if storage/ is mounted empty
+        bundled_path = settings.MODEL_DIR.parent / "mediapipe_models" / filename
+        if bundled_path.exists() and bundled_path.stat().st_size > 100_000:
+            return bundled_path
+
         if not settings.ALLOW_MODEL_DOWNLOAD:
             return None
 

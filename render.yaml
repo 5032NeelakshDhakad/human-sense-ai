@@ -14,7 +14,3 @@ services:
         value: https://.*\.vercel\.app
       - key: ALLOW_MODEL_DOWNLOAD
         value: "true"
-    disk:
-      name: human-sense-storage
-      mountPath: /app/storage
-      sizeGB: 2

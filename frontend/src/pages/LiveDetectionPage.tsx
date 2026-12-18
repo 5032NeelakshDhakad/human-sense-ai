@@ -116,12 +116,20 @@ export const LiveDetectionPage: React.FC = () => {
       window.clearInterval(loopTimerRef.current);
       loopTimerRef.current = null;
     }
-    if (wsRef.current) {
-      if (wsRef.current.readyState === WebSocket.OPEN && recordingSession) {
-        wsRef.current.send(JSON.stringify({ type: 'stop_session' }));
+    const ws = wsRef.current;
+    wsRef.current = null;
+    if (ws) {
+      if (ws.readyState === WebSocket.OPEN && recordingSession) {
+        ws.send(JSON.stringify({ type: 'stop_session' }));
+        // Allow server to flush session_saved response before closing socket
+        window.setTimeout(() => {
+          if (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING) {
+            ws.close();
+          }
+        }, 600);
+      } else {
+        ws.close();
       }
-      wsRef.current.close();
-      wsRef.current = null;
     }
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((track) => track.stop());
@@ -163,13 +171,27 @@ export const LiveDetectionPage: React.FC = () => {
     }
 
     try {
-      const constraints: MediaStreamConstraints = {
-        video: selectedCamera
-          ? { deviceId: { exact: selectedCamera }, width: { ideal: 640 }, height: { ideal: 480 } }
-          : { width: { ideal: 640 }, height: { ideal: 480 } },
-        audio: false,
-      };
-      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      let stream: MediaStream;
+      try {
+        const constraints: MediaStreamConstraints = {
+          video: selectedCamera
+            ? { deviceId: { exact: selectedCamera }, width: { ideal: 640 }, height: { ideal: 480 } }
+            : { width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false,
+        };
+        stream = await navigator.mediaDevices.getUserMedia(constraints);
+      } catch (firstErr) {
+        if (selectedCamera) {
+          // Stale or unavailable deviceId fallback to default camera
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: { width: { ideal: 640 }, height: { ideal: 480 } },
+            audio: false,
+          });
+          setSelectedCamera('');
+        } else {
+          throw firstErr;
+        }
+      }
       streamRef.current = stream;
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
